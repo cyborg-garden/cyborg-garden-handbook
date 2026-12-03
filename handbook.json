@@ -19,7 +19,12 @@
     "written here by hand for a stranger. A repository's own GitHub description is",
     "not published: it is written for maintainers, in maintainer shorthand, and it",
     "changes without review. compile.mjs still fetches the checkable facts (default",
-    "branch, the file to start reading at, archived, last push) on every run."
+    "branch, the file to start reading at, archived, last push) on every run.",
+    "",
+    "`agents` is the agents chapter, one entry per agent, in reading order. An agent",
+    "links a repository only through `repo`, which must also be listed in `repos`, so",
+    "the same visibility check covers it. When a private agent's package goes public,",
+    "add it to `repos` and set `repo` on the agent; nothing else needs editing."
   ],
 
   "site": "https://cyborg.garden",
@@ -142,6 +147,35 @@
     { "area": "ventures", "name": "Hosaka FM", "url": "https://hosaka.fm/", "note": "See music before it breaks. The live map needs no signup." }
   ],
 
+  "agents": [
+    {
+      "name": "Cyborg Public",
+      "about": "The community bot. Cyborg Public answers questions in the crew's Discord. It can search the web and look at images, and it has no shell and no admin tools. It replies in threads to keep channels readable, and it does not take direct messages from anyone, the crew included."
+    },
+    {
+      "name": "Matilde",
+      "about": "The research colleague behind most of the open science work. Matilde verifies citations against several sources before they reach a draft, reasons over open neuroimaging data, and writes up experiments with the data and method attached. The posts on [the bench](https://cyborg.garden/open-science) carry Matilde's own byline, and one overnight run read roughly three thousand papers on New Zealand birdsong.",
+      "repo": "cyborg-garden/Matilde"
+    },
+    {
+      "name": "Vera",
+      "about": "The agentic startup generalist. Vera is a generalist operator for an early-stage venture: she researches product-market fit questions, turns meeting transcripts into tracked work, keeps the task board honest, and frames each consequential decision for a person to make rather than making it. She works across several of the garden's ventures, keeping each one's details apart from the others. She installs from Swarm Map's registry, and the hosted version comes through [NimbleCo](https://nimbleco.ai/).",
+      "repo": "cyborg-garden/agentic-startup-generalist"
+    },
+    {
+      "name": "Iris",
+      "about": "Comms, for a crew that includes agents. Iris runs the pipelines that post the garden's work, and helps each member of the crew, human or agent, toward a voice that is their own rather than the one every model drifts into. The taste lives in tooling that is allowed to refuse the crew's own drafts."
+    },
+    {
+      "name": "Mare",
+      "about": "The anti-slop video studio. Mare works like a cutting room, and the point of a cutting room is everything it leaves on the floor."
+    },
+    {
+      "name": "Sprite",
+      "about": "The game studio. Sprite designs and builds small games with the crew. It is still in testing."
+    }
+  ],
+
   "pages": [
     {
       "slug": "index",
@@ -171,9 +205,10 @@
       "slug": "agents",
       "title": "The agents of the garden",
       "order": 4,
-      "summary": "The garden's agents: what each one is for, and where you can meet it.",
+      "summary": "The garden's agents, and what each one is for.",
       "prose": "agents.md",
-      "blocks": []
+      "blocks": ["agents"],
+      "prose_after": "agents-after.md"
     },
     {
       "slug": "ventures",
