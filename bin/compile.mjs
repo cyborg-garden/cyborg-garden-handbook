@@ -88,12 +88,24 @@ for (const p of book.places || []) {
     problems.push(`place "${p.name}": area="${p.area}" is not in facets.area`);
   }
 }
+// An agent may link a repository only if that repository is listed in `repos`,
+// because that is the list assertNoPrivateLeak verifies. An agent whose package is
+// still private is described with no link. Adding its repository to `repos` and
+// naming it here, once it goes public, is the only edit the page needs.
+const repoNames = new Set(repoEntries.map((r) => r.full));
+for (const a of book.agents || []) {
+  if (!a.name) problems.push('agent with no name');
+  if (!a.about) problems.push(`agent "${a.name}": no about line`);
+  if (a.repo && !repoNames.has(a.repo)) {
+    problems.push(`agent "${a.name}": repo ${a.repo} is not listed in repos, so its visibility is unchecked`);
+  }
+}
 const slugs = new Set();
 for (const p of book.pages) {
   if (slugs.has(p.slug)) problems.push(`page "${p.slug}": duplicate slug`);
   slugs.add(p.slug);
-  if (p.prose && !existsSync(join(PROSE_DIR, p.prose))) {
-    problems.push(`page "${p.slug}": prose/${p.prose} is missing`);
+  for (const f of [p.prose, p.prose_after].filter(Boolean)) {
+    if (!existsSync(join(PROSE_DIR, f))) problems.push(`page "${p.slug}": prose/${f} is missing`);
   }
 }
 if (problems.length) fail('SOURCE PROBLEMS', problems);
@@ -362,6 +374,19 @@ function contents() {
   return rows.map((p) => `- **[${p.title}](./${p.slug}.md)**  \n  ${p.summary}`).join('\n') + '\n';
 }
 
+/** The agents, one section each, in the order handbook.json lists them. */
+function agentList() {
+  const rows = book.agents || [];
+  if (!rows.length) return '';
+  return rows
+    .map((a) => {
+      let out = `## ${a.name}\n\n${a.about.trim()}\n`;
+      if (a.repo) out += `\nThe package is public: [${a.repo}](https://github.com/${a.repo}).\n`;
+      return out;
+    })
+    .join('\n');
+}
+
 const BLOCK_HEADINGS = {
   contents: '## Contents',
   places: '## Where to look',
@@ -370,6 +395,7 @@ const BLOCK_HEADINGS = {
 
 function renderBlock(spec) {
   const [kind, arg] = spec.split(':');
+  if (kind === 'agents') return agentList();
   const body =
     kind === 'contents' ? contents() : kind === 'places' ? placeList(arg) : kind === 'repos' ? repoTable(arg) : '';
   if (!body.trim()) return '';
@@ -390,8 +416,11 @@ function renderPage(page) {
   const prose = page.prose ? readFileSync(join(PROSE_DIR, page.prose), 'utf8').trimEnd() : '';
   const blocks = (page.blocks || []).map(renderBlock).filter(Boolean);
 
+  const after = page.prose_after ? readFileSync(join(PROSE_DIR, page.prose_after), 'utf8').trimEnd() : '';
+
   const parts = [`# ${page.title}`, '', prose];
   for (const b of blocks) parts.push('', b.trimEnd());
+  if (after) parts.push('', after);
   parts.push('', '---', '', FOOTER_GENERATED);
 
   return front + parts.join('\n').replace(/\n{3,}/g, '\n\n') + '\n';
