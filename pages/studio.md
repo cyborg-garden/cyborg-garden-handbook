@@ -2,7 +2,7 @@
 title: "The studio"
 order: 7
 summary: "Games, stories and live art. The made things, as opposed to the found ones."
-updated: 2026-11-30
+updated: 2026-12-07
 ---
 # The studio
 
@@ -51,7 +51,7 @@ in a story first.
 
 | Repository | Why it exists | Start here | Last touched |
 |---|---|---|---|
-| [cyborg-garden/lighteater](https://github.com/cyborg-garden/lighteater) | Live algorithmic art, written so an agent can perform it too. | [README.md](https://github.com/cyborg-garden/lighteater/blob/main/README.md) | 2026-11-30 |
+| [cyborg-garden/lighteater](https://github.com/cyborg-garden/lighteater) | Live algorithmic art, written so an agent can perform it too. | [README.md](https://github.com/cyborg-garden/lighteater/blob/main/README.md) | 2026-12-01 |
 
 ---
 

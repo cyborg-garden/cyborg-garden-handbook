@@ -2,7 +2,7 @@
 title: "The agents of the garden"
 order: 4
 summary: "The garden's agents, and what each one is for."
-updated: 2026-11-30
+updated: 2026-12-07
 ---
 # The agents of the garden
 
