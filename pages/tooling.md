@@ -2,7 +2,7 @@
 title: "Public tooling"
 order: 8
 summary: "Every public repository, what it is for, and where to start reading it."
-updated: 2026-12-07
+updated: 2026-12-14
 ---
 # Public tooling
 
@@ -64,13 +64,13 @@ show the permission model, which is the part most agent stacks skip.
 
 | Repository | Why it exists | Start here | Last touched |
 |---|---|---|---|
-| [cyborg-garden/camofox-browser](https://github.com/cyborg-garden/camofox-browser) | A browser an agent can drive without being shown the door. | [README.md](https://github.com/cyborg-garden/camofox-browser/blob/master/README.md) | 2026-11-20 |
+| [cyborg-garden/camofox-browser](https://github.com/cyborg-garden/camofox-browser) | A browser an agent can drive without being shown the door. | [README.md](https://github.com/cyborg-garden/camofox-browser/blob/master/README.md) | 2026-12-10 |
 | [cyborg-garden/captcha-solver](https://github.com/cyborg-garden/captcha-solver) | A small plugin, published mostly to prove the path from private tool to public commons runs end to end. | [README.md](https://github.com/cyborg-garden/captcha-solver/blob/main/README.md) | 2026-06-10 |
-| [cyborg-garden/google-multiplayer-mcp](https://github.com/cyborg-garden/google-multiplayer-mcp) | Google Workspace access that survives more than one agent holding the keys. | [README.md](https://github.com/cyborg-garden/google-multiplayer-mcp/blob/main/README.md) | 2026-11-24 |
-| [cyborg-garden/hermes-agent-mt](https://github.com/cyborg-garden/hermes-agent-mt) | The agent runtime, forked so several people and several agents can share one room. | [CONTRIBUTING.md](https://github.com/cyborg-garden/hermes-agent-mt/blob/main/CONTRIBUTING.md) | 2026-12-07 |
+| [cyborg-garden/google-multiplayer-mcp](https://github.com/cyborg-garden/google-multiplayer-mcp) | Google Workspace access that survives more than one agent holding the keys. | [README.md](https://github.com/cyborg-garden/google-multiplayer-mcp/blob/main/README.md) | 2026-12-10 |
+| [cyborg-garden/hermes-agent-mt](https://github.com/cyborg-garden/hermes-agent-mt) | The agent runtime, forked so several people and several agents can share one room. | [CONTRIBUTING.md](https://github.com/cyborg-garden/hermes-agent-mt/blob/main/CONTRIBUTING.md) | 2026-12-13 |
 | [cyborg-garden/hermes-agent-upstream](https://github.com/cyborg-garden/hermes-agent-upstream) | The upstream the multiplayer fork tracks. Read it to see what changed, and why. | [README.md](https://github.com/cyborg-garden/hermes-agent-upstream/blob/main/README.md) | 2026-07-19 |
 | [cyborg-garden/NimbleCo-lite](https://github.com/cyborg-garden/NimbleCo-lite) | The small self-hosted way in, for people who want one machine rather than a fleet. | [README.md](https://github.com/cyborg-garden/NimbleCo-lite/blob/main/README.md) | 2026-06-02 |
-| [cyborg-garden/swarm-map](https://github.com/cyborg-garden/swarm-map) | The console the garden's own agents run on, every day. | [docs/getting-started.md](https://github.com/cyborg-garden/swarm-map/blob/main/docs/getting-started.md) | 2026-12-05 |
+| [cyborg-garden/swarm-map](https://github.com/cyborg-garden/swarm-map) | The console the garden's own agents run on, every day. | [docs/getting-started.md](https://github.com/cyborg-garden/swarm-map/blob/main/docs/getting-started.md) | 2026-12-12 |
 | [cyborg-garden/usecase-package-template](https://github.com/cyborg-garden/usecase-package-template) | The template for packaging one agent for one job, sanitized enough to hand to someone else. | [README.md](https://github.com/cyborg-garden/usecase-package-template/blob/main/README.md) | 2026-11-08 |
 
 ---

@@ -2,7 +2,7 @@
 title: "The studio"
 order: 7
 summary: "Games, stories and live art. The made things, as opposed to the found ones."
-updated: 2026-12-07
+updated: 2026-12-14
 ---
 # The studio
 
