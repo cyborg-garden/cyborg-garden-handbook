@@ -2,7 +2,7 @@
 title: "Open science"
 order: 6
 summary: "Research run where anyone can check it, and the machines that do most of the reading."
-updated: 2026-12-14
+updated: 2026-12-21
 ---
 # Open science
 
